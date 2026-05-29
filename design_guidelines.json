@@ -1,0 +1,139 @@
+{
+  "theme": "dark",
+  "archetype": "Archetype 7: Electric & Neon (Tactical/Futuristic context)",
+  "archetype_reasoning": "Explicit request for high-tech visually, holographic scan lines, cybernetic HUD, tactical terminal, and aggressive alpha style.",
+  "colors": {
+    "background_primary": "#050505",
+    "background_secondary": "#0A0A0A",
+    "primary_accent": "#CCFF00",
+    "secondary_accent": "#00F0FF",
+    "text_primary": "#FFFFFF",
+    "text_secondary": "#8F9BA8",
+    "border": "rgba(204, 255, 0, 0.15)",
+    "surface_panel": "rgba(10, 10, 10, 0.6)"
+  },
+  "typography": {
+    "heading_font": "Unbounded, sans-serif",
+    "body_font": "IBM Plex Sans, sans-serif",
+    "mono_font": "JetBrains Mono, monospace",
+    "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter uppercase font-black text-white",
+    "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight uppercase font-bold text-white",
+    "h3": "text-xl sm:text-2xl font-semibold tracking-tight",
+    "body": "text-base text-[#8F9BA8] leading-relaxed",
+    "mono_data": "text-xs tracking-[0.2em] uppercase font-mono text-[#CCFF00]"
+  },
+  "surface_strategies": [
+    {
+      "name": "Grid Borders (The Technical Look)",
+      "usage": "Use for the main feature bento grids and command center panels. Expose the skeleton with 1px border-border/40 (neon tinted).",
+      "classes": "border border-[#CCFF00]/20 bg-[#0A0A0A]/80 backdrop-blur-md relative overflow-hidden"
+    },
+    {
+      "name": "Retro-Futurism (Terminal Look)",
+      "usage": "For data tickers, alert banners, and live PNL tracking.",
+      "classes": "bg-[#050505] border border-[#00F0FF]/30 drop-shadow-[0_0_8px_rgba(0,240,255,0.3)]"
+    }
+  ],
+  "layout_spacing": {
+    "section_padding": "py-24 sm:py-32",
+    "container": "max-w-7xl mx-auto px-6 lg:px-8",
+    "grid_bento": "grid grid-cols-1 md:grid-cols-12 gap-6",
+    "hud_padding": "p-6 md:p-8"
+  },
+  "motion_interactions": {
+    "hover_panel": "transition-all duration-300 hover:border-[#CCFF00]/50 hover:shadow-[0_0_20px_rgba(204,255,0,0.1)]",
+    "scan_line": "absolute inset-0 bg-gradient-to-b from-transparent via-[#CCFF00]/10 to-transparent h-1 w-full animate-[scan_2s_ease-in-out_infinite]",
+    "blinking_dot": "animate-pulse bg-[#CCFF00] h-2 w-2 rounded-full",
+    "entrance": "Use framer-motion for staggered fade-in and slide-up (y: 20) on scroll."
+  },
+  "components": {
+    "buttons": {
+      "primary": "relative bg-[#CCFF00] text-black font-bold uppercase tracking-wider px-8 py-4 hover:bg-[#b3e600] transition-colors flex items-center justify-center gap-2",
+      "secondary": "relative border border-[#CCFF00]/50 text-[#CCFF00] font-mono uppercase tracking-wider px-8 py-4 hover:bg-[#CCFF00]/10 transition-colors flex items-center justify-center gap-2",
+      "rules": "Buttons must have sharp corners (rounded-none or max rounded-sm). Add a 45-degree cut visually using CSS polygon if possible, or keep it stark."
+    },
+    "panels": "Do not use Shadcn default Card. Use pure HTML <div> with 'Grid Borders' classes, ensuring sharp edges.",
+    "icons": "Use Phosphor Icons (@phosphor-icons/react) with weight='bold' or weight='duotone'."
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "type": "immersion_hero",
+      "layout": "Grid-based HUD overlay",
+      "elements": [
+        "Massive H1: 'DON'T CHASE THE MARKET. SNIPE IT.'",
+        "Subheadline explaining the ecosystem.",
+        "Primary CTA (Launch Terminal) & Secondary CTA (Join Telegram).",
+        "Floating data tickers (PNL, Solana block times) to simulate a live command center."
+      ],
+      "background_image": "https://static.prod-images.emergentagent.com/jobs/e813aa52-47c3-432d-97dc-96edbc3a0465/images/979c1c08dcaef6faba8969497bbbb2994c325dec096b416ae63062a046d36d57.png",
+      "background_overlay": "bg-black/60 with a subtle radial gradient."
+    },
+    {
+      "id": "core_features",
+      "type": "bento_grid",
+      "layout": "Mode A: The Tetris Grid",
+      "elements": [
+        "Grid cards featuring: Smart money monitoring, KOL scout (use kol_scout_visual image), Momentum validation, Early runner detection.",
+        "Add subtle 'scan_line' animation to the cards."
+      ]
+    },
+    {
+      "id": "command_center",
+      "type": "asymmetric_split",
+      "layout": "2-column layout. Left: telegram_app_hologram image. Right: Tactical list of Mini App features.",
+      "elements": [
+        "Real-time live calls feed",
+        "Secure wallet connection",
+        "Tier & ranking system"
+      ],
+      "image": "https://static.prod-images.emergentagent.com/jobs/e813aa52-47c3-432d-97dc-96edbc3a0465/images/8b6d4fa7f6d7a37bd7b610928ad5b2acdaa146d1960e986ceda9a365c99f7763.png"
+    },
+    {
+      "id": "proof_and_rewards",
+      "type": "ticker_and_badges",
+      "layout": "Marquee or wide flex row.",
+      "elements": [
+        "Frontier Hackathon Legends.fun Top 12 Badge",
+        "Product of the Week on legends.fun",
+        "100% FREE during active development banner (Neon emphasis)"
+      ]
+    }
+  ],
+  "media": {
+    "images": [
+      {
+        "category": "hero_background",
+        "url": "https://static.prod-images.emergentagent.com/jobs/e813aa52-47c3-432d-97dc-96edbc3a0465/images/979c1c08dcaef6faba8969497bbbb2994c325dec096b416ae63062a046d36d57.png",
+        "description": "Abstract high-tech cybernetic HUD radar interface, deep obsidian background with volt green and cyan neon holographic data nodes"
+      },
+      {
+        "category": "texture_background",
+        "url": "https://static.prod-images.emergentagent.com/jobs/e813aa52-47c3-432d-97dc-96edbc3a0465/images/c3694ab70530da89537c82ec91c33e386d3dd2e8c877850c5a3946bc7f7433c1.png",
+        "description": "Seamless dark tactical neural grid, subtle glowing scan lines"
+      },
+      {
+        "category": "app_showcase",
+        "url": "https://static.prod-images.emergentagent.com/jobs/e813aa52-47c3-432d-97dc-96edbc3a0465/images/8b6d4fa7f6d7a37bd7b610928ad5b2acdaa146d1960e986ceda9a365c99f7763.png",
+        "description": "3D holographic render of a sleek mobile smartphone showing crypto trading charts, floating in dark space"
+      },
+      {
+        "category": "feature_visual",
+        "url": "https://static.prod-images.emergentagent.com/jobs/e813aa52-47c3-432d-97dc-96edbc3a0465/images/84ca9bdac7135e193ba12d60ebfdc6b1943ef7531234aa5744426915efb67a67.png",
+        "description": "Macro shot of a glowing fiber optic data node, representing AI clustering"
+      }
+    ],
+    "icons_instruction": "Install and use @phosphor-icons/react or react-icons/si (SimpleIcons) for Solana, Telegram, and UI elements. Avoid placeholder text."
+  },
+  "testing": {
+    "data_testid_rules": "All interactive elements (buttons, links) and key informational sections MUST include a data-testid attribute in kebab-case (e.g., 'hero-cta-button', 'telegram-link')."
+  },
+  "instructions_to_main_agent": [
+    "Install Framer Motion for HUD scanning lines and fade-in animations.",
+    "Install @phosphor-icons/react for tactical UI iconography (crosshairs, radars, data feeds).",
+    "Replace all standard rounded borders with sharp or maximum rounded-sm corners to fit the tactical aesthetic.",
+    "Do NOT use default Shadcn cards or generic purple crypto gradients. Stick strictly to the Obsidian/Volt Green/Cyan palette.",
+    "Implement the 'texture_background' as a fixed background layer with opacity 0.2 across the entire page.",
+    "All components must be implemented in JavaScript (.js or .jsx), NOT TypeScript."
+  ]
+}

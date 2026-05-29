@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#000000" />
+        <meta name="description" content="SniperX — a live Solana intelligence terminal combining wallet behavior, momentum confirmation, KOL coordination, and runner lifecycle tracking in one Telegram-first command center." />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap" rel="stylesheet" />
+        <title>SniperX | Solana Intelligence Terminal</title>
+
+        <!-- LaunchMyNFT mint integration (script is injected by the app once the
+             #mint-button-container / #mint-counter elements are mounted) -->
+        <script>
+            window.ownerId = "51HRy1LwN7CaokzJNmqShR11Pv8E3w82rgFih4yUhJST";
+            window.collectionId = "tPytccagWwD81DF9IRJH";
+        </script>
+        <link rel="stylesheet" href="https://storage.googleapis.com/scriptslmt/0.1.3/solana.css" />
+
+        <script>
+            window.addEventListener("error",function(e){
+                var msg = String((e && (e.message || (e.error && e.error.message))) || "").toLowerCase();
+                if((e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")) || msg === "cancelled" || msg === "canceled"){
+                    e.stopImmediatePropagation();e.preventDefault();
+                }
+            },true);
+            window.addEventListener("unhandledrejection",function(e){
+                var reason = String((e && e.reason && (e.reason.message || e.reason)) || "").toLowerCase();
+                if(reason === "cancelled" || reason === "canceled"){
+                    e.stopImmediatePropagation();e.preventDefault();
+                }
+            },true);
+        </script>
+    </head>
+    <body>
+        <noscript>You need to enable JavaScript to run this app.</noscript>
+        <div id="root"></div>
+    </body>
+</html>
